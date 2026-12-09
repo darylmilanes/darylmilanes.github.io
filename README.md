@@ -1,6 +1,6 @@
 # Daryl John Milanes — portfolio
 
-Version 2.9.2. Static GitHub Pages website. Edit index.html for profile and project listings, styles.css for design, app.js for interactions. Keep CNAME unchanged. Featured app icons load from their project sites with symbol fallbacks. Underway projects have no launch links. Update asset version query strings on releases. Verify links, keyboard navigation, dark mode and mobile rendering after deployment. No service worker or backend required.
+Version 2.9.3. Static GitHub Pages website. Edit index.html for profile and project listings, styles.css for design, app.js for interactions. Keep CNAME unchanged. Featured app icons load from their project sites with symbol fallbacks. Underway projects have no launch links. Update asset version query strings on releases. Verify links, keyboard navigation, dark mode and mobile rendering after deployment. No service worker or backend required.
 
 ## Release checks
 
@@ -17,3 +17,7 @@ Public web retrieval returned a six-month-old homepage snapshot; all nine app UR
 ## v2.9.2
 
 Added Vitae (using its existing SVG icon) and three linked digital spaces. Ten featured applications. Subdomain content and live deployment not verified.
+
+## v2.9.3
+
+Spiritual collection uses the exact favicon SVG artwork from Guide, Overview and Discover repositories. Descriptions reflect their current homepage content. Live rendering remains unverified.
