@@ -1,725 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daryl John Milanes | Professional Educator & Consultant</title>
-    <!-- Updated Favicon as requested -->
-    <link rel="icon" type="image/png" href="favicon.png">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
-    <!-- CRITICAL FIX: Scroll Restoration Logic in Head -->
-    <script>
-        // Immediately disable the browser's automatic scroll restoration
-        if ('scrollRestoration' in history) {
-            history.scrollRestoration = 'manual';
-        }
-        // Force scroll to top before content renders
-        window.scrollTo(0, 0);
-    </script>
-
-    <style>
-        /* --- 1. CORE VARIABLES (Theme: Executive Navy & Bronze) --- */
-        :root {
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --text-main: #334155;
-            --text-muted: #64748b;
-            --primary: #0f172a; /* Deep Navy */
-            --accent: #d97706; /* Refined Bronze/Gold */
-            --accent-light: #fef3c7;
-            --border: #e2e8f0;
-            
-            --spacing-sm: 1rem;
-            --spacing-md: 2rem;
-            --spacing-lg: 4rem;
-            
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
-            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05);
-            
-            --radius: 12px;
-        }
-
-        /* --- 2. RESET & BASE --- */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        html { 
-            scroll-behavior: smooth; 
-            font-size: 16px; 
-            height: 100%;
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-            min-height: 100%;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Montserrat', sans-serif;
-            color: var(--primary);
-            line-height: 1.1;
-        }
-
-        a { text-decoration: none; color: inherit; transition: 0.2s; }
-        ul { list-style: none; }
-        
-        /* Utility */
-        .container {
-            width: 100%;
-            padding: 0 20px;
-            margin: 0 auto;
-        }
-        
-        /* Tablet & Desktop Container Widths */
-        @media (min-width: 768px) { .container { max-width: 720px; } }
-        @media (min-width: 1024px) { .container { max-width: 1200px; } }
-
-        /* --- 3. COMPONENTS --- */
-        
-        /* Buttons */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        
-        .btn-primary {
-            background-color: var(--primary);
-            color: white;
-            border: 2px solid var(--primary);
-        }
-        .btn-primary:hover {
-            background-color: transparent;
-            color: var(--primary);
-        }
-        
-        .btn-outline {
-            background-color: transparent;
-            color: var(--primary);
-            border: 2px solid var(--border);
-        }
-        .btn-outline:hover {
-            border-color: var(--primary);
-            background-color: white;
-        }
-
-        /* Section Headers */
-        .section-header {
-            margin-bottom: var(--spacing-md);
-            text-align: left;
-        }
-        .section-tag {
-            display: inline-block;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: var(--accent);
-            margin-bottom: 8px;
-        }
-        .section-title {
-            font-size: 2rem;
-            font-weight: 800;
-        }
-
-        /* --- 4. NAVIGATION --- */
-        .navbar {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            height: 70px;
-            background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-        }
-        
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-        }
-        
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: -0.5px;
-        }
-        .logo span { color: var(--accent); }
-
-        /* Desktop Nav Links */
-        .nav-links { display: none; gap: 30px; }
-        .nav-link { 
-            font-size: 0.9rem; 
-            font-weight: 600; 
-            color: var(--text-muted);
-            position: relative;
-            padding: 5px 0;
-        }
-        
-        /* Nav Hover & Active Effect */
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--accent);
-            transition: width 0.3s ease;
-        }
-        .nav-link:hover { color: var(--primary); }
-        .nav-link:hover::after { width: 100%; }
-        
-        /* Active State Class (applied via JS) */
-        .nav-link.active { color: var(--primary); }
-        .nav-link.active::after { width: 100%; }
-
-        @media (min-width: 768px) {
-            .nav-links { display: flex; }
-        }
-
-        /* --- 5. HERO SECTION --- */
-        .hero {
-            padding-top: 140px;
-            padding-bottom: 80px;
-            background: white;
-            border-bottom: 1px solid var(--border);
-            min-height: 80vh; 
-            display: flex;
-            align-items: center;
-        }
-        
-        .hero-content h1 {
-            font-size: 2.8rem;
-            margin-bottom: 15px;
-            color: var(--primary);
-        }
-        
-        .dynamic-role {
-            color: var(--accent);
-            display: block;
-            font-size: 1.5rem;
-            font-weight: 600;
-            height: 1.5em; 
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-            max-width: 600px;
-        }
-        
-        .hero-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        @media (min-width: 768px) {
-            .hero { padding-top: 160px; padding-bottom: 120px; }
-            .hero-content h1 { font-size: 4.5rem; }
-            .dynamic-role { font-size: 2rem; }
-            .hero-actions { flex-direction: row; }
-        }
-
-        /* --- 6. ABOUT GRID --- */
-        .about-grid {
-            display: grid;
-            gap: 30px;
-            padding: var(--spacing-lg) 0;
-            align-items: start;
-        }
-        
-        .stat-card {
-            background: white;
-            padding: 20px;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            text-align: center;
-            transition: transform 0.3s ease;
-            height: auto;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        .stat-card:hover { transform: translateY(-5px); border-color: var(--accent); }
-        .stat-num { font-size: 2.2rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
-        .stat-label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-top: 5px; }
-
-        @media (min-width: 768px) {
-            .about-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
-            .about-text { grid-column: 1 / -1; font-size: 1.2rem; margin-bottom: 20px;}
-        }
-        @media (min-width: 1024px) {
-            .about-text { grid-column: 1 / 2; margin-bottom: 0; }
-            .about-grid { align-items: center; } 
-        }
-
-        /* --- 7. WORK EXPERIENCE & CERTS --- */
-        #experience, #certifications, #projects {
-            padding: var(--spacing-lg) 0;
-        }
-
-        .timeline { position: relative; }
-        .timeline-item {
-            position: relative;
-            padding-left: 30px;
-            border-left: 2px solid var(--border);
-            padding-bottom: 40px;
-        }
-        .timeline-item:last-child { border-left: 2px solid transparent; }
-        .timeline-item::before {
-            content: '';
-            position: absolute; left: -6px; top: 0;
-            width: 10px; height: 10px;
-            border-radius: 50%; background: var(--accent);
-            box-shadow: 0 0 0 4px white;
-        }
-        .job-header { margin-bottom: 10px; }
-        .job-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
-        .job-meta { font-size: 0.9rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
-        .job-company { font-weight: 600; color: var(--accent); }
-        .job-desc { font-size: 0.95rem; color: var(--text-main); }
-        .job-desc ul { padding-left: 1rem; margin-top: 8px; }
-        .job-desc li { list-style-type: disc; margin-bottom: 4px; }
-        @media (min-width: 768px) { .timeline-item { padding-left: 50px; } .job-title { font-size: 1.3rem; } }
-
-        /* --- 8. SKILLS --- */
-        .skills-wrapper { padding: var(--spacing-lg) 0; background: white; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-        .pill-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
-        .pill { padding: 8px 16px; background: var(--bg-body); border: 1px solid var(--border); border-radius: 50px; font-size: 0.9rem; font-weight: 500; color: var(--text-main); }
-        .pill.accent { background: var(--primary); color: white; border-color: var(--primary); }
-
-        /* --- 9. CERT GRID --- */
-        .cert-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
-        .cert-card {
-            background: white; padding: 25px; border-radius: var(--radius); border: 1px solid var(--border);
-            box-shadow: var(--shadow-sm); transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: space-between;
-        }
-        .cert-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
-        .cert-icon { font-size: 2rem; color: var(--accent); margin-bottom: 15px; }
-        .cert-title { font-size: 1rem; font-weight: 700; margin-bottom: 5px; }
-        .cert-org { font-size: 0.85rem; color: var(--text-muted); }
-        @media (min-width: 640px) { .cert-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (min-width: 1024px) { .cert-grid { grid-template-columns: repeat(3, 1fr); } }
-
-        /* --- 10. PROJECTS SECTION (Harmonized) --- */
-        .projects-controls {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .search-container {
-            position: relative;
-            max-width: 400px;
-        }
-        .search-input {
-            width: 100%;
-            padding: 12px 16px;
-            padding-left: 40px;
-            border-radius: 50px;
-            border: 1px solid var(--border);
-            font-family: inherit;
-            font-size: 0.95rem;
-            background: white;
-            outline: none;
-            transition: all 0.2s;
-        }
-        .search-input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
-        }
-        .search-icon {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 1.1rem;
-        }
-
-        .category-filters {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding-bottom: 5px;
-            /* Hide scrollbar */
-            -ms-overflow-style: none; 
-            scrollbar-width: none;
-        }
-        .category-filters::-webkit-scrollbar { display: none; }
-
-        .cat-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            background: white;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.2s ease;
-        }
-        .cat-btn:hover { background: #f1f5f9; color: var(--primary); }
-        .cat-btn.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        .projects-grid {
-            display: grid;
-            gap: 24px;
-            grid-template-columns: 1fr;
-        }
-        
-        .project-card {
-            background: white;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            transition: all 0.3s ease;
-            position: relative;
-            text-decoration: none;
-        }
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--accent);
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 15px;
-        }
-        .project-icon-box {
-            width: 48px; height: 48px;
-            background: #f1f5f9;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-        .project-badges {
-            display: flex;
-            gap: 6px;
-        }
-        .badge {
-            font-size: 0.65rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            padding: 4px 8px;
-            border-radius: 6px;
-            letter-spacing: 0.5px;
-        }
-        .badge-ongoing { background: #fff7ed; color: #c2410c; } /* Amber */
-        .badge-beta { background: #eff6ff; color: #1d4ed8; } /* Blue */
-        .badge-18 { background: #fef2f2; color: #dc2626; display: flex; align-items: center; gap: 4px;}
-
-        .project-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
-        .project-card:hover .project-title { color: var(--accent); }
-
-        .project-desc {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: auto;
-        }
-        .tag {
-            font-size: 0.75rem;
-            background: #f8fafc;
-            color: var(--text-muted);
-            padding: 4px 8px;
-            border-radius: 4px;
-        }
-
-        @media (min-width: 768px) {
-            .projects-grid { grid-template-columns: repeat(2, 1fr); }
-            .projects-controls { flex-direction: row; align-items: center; justify-content: space-between; }
-        }
-        @media (min-width: 1024px) {
-            .projects-grid { grid-template-columns: repeat(3, 1fr); }
-        }
-
-        /* --- 11. MODAL (Age Gate) --- */
-        dialog {
-            border: none;
-            border-radius: 16px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            padding: 0;
-            max-width: 400px;
-            width: 90%;
-            margin: auto;
-        }
-        dialog::backdrop {
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(4px);
-        }
-        .modal-header {
-            background: #fef2f2;
-            padding: 20px;
-            text-align: center;
-            border-bottom: 1px solid #fee2e2;
-        }
-        .modal-icon {
-            width: 48px; height: 48px;
-            background: #fee2e2;
-            color: #dc2626;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 10px;
-            font-size: 1.5rem;
-        }
-        .modal-title { color: #dc2626; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; font-size: 1.1rem; }
-        .modal-body { padding: 24px; text-align: center; }
-        .modal-body p { color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem; }
-        .modal-actions { display: flex; flex-direction: column; gap: 10px; }
-        .btn-confirm { background: #dc2626; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-        .btn-cancel { background: #f3f4f6; color: var(--text-main); border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-
-
-        /* --- 12. FOOTER --- */
-        footer {
-            background: var(--primary);
-            color: white;
-            padding: var(--spacing-lg) 0;
-            text-align: center;
-        }
-        footer h2 { color: white !important; margin-bottom: 60px; }
-        
-        .contact-grid { display: grid; gap: 30px; margin-bottom: 40px; }
-        .contact-box i { font-size: 2rem; color: var(--accent); margin-bottom: 10px; }
-        .contact-box p { font-size: 1.1rem; font-weight: 500; }
-        .contact-box a { transition: color 0.2s ease; }
-        .contact-box a:hover { color: var(--accent); }
-        .contact-box span { font-size: 0.9rem; opacity: 0.7; }
-        @media (min-width: 768px) { .contact-grid { grid-template-columns: repeat(3, 1fr); } }
-
-        /* --- 13. ANIMATIONS --- */
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        
-        /* Fix for clicking invisible items */
-        .reveal:not(.active) { pointer-events: none; }
-
-        /* --- 14. BACK TO TOP BUTTON --- */
-        #backToTop {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            border: 2px solid var(--accent);
-            box-shadow: var(--shadow-lg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            cursor: pointer;
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(20px);
-            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        #backToTop.visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        #backToTop:hover {
-            background: var(--accent);
-            border-color: var(--primary);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(217, 119, 6, 0.3); /* Bronze glow */
-        }
-
-        /* OPTION 3: GYRO SPIN ANIMATION */
-        .gyro-spin {
-            /* 1. Hide the static border so the pseudo-element takes over */
-            border-color: transparent !important;
-            /* 2. Shrink the core button to imply aerodynamic focus */
-            transform: scale(0.85) !important;
-            /* 3. Keep background Navy */
-            background: var(--primary) !important;
-            box-shadow: none !important;
-        }
-
-        /* The Detached Spinning Ring */
-        .gyro-spin::before {
-            content: '';
-            position: absolute;
-            /* Negative inset makes it larger than the button (detached look) */
-            inset: -6px; 
-            border-radius: 50%;
-            border: 3px solid var(--accent);
-            /* Create gaps in the ring for the "Gyro" look */
-            border-left-color: transparent;
-            border-right-color: transparent;
-            /* Fast spin */
-            animation: gyroRotate 0.6s linear infinite;
-            box-shadow: 0 0 10px rgba(217, 119, 6, 0.4);
-        }
-
-        /* The Laser Icon Transformation */
-        .gyro-spin i {
-            animation: laserFocus 0.6s ease-in-out forwards;
-        }
-
-        @keyframes gyroRotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        @keyframes laserFocus {
-            0% { transform: scale(1); }
-            20% { transform: scale(1.2); } /* Anticipation */
-            50% { 
-                /* Turns into a thin beam pointing up */
-                transform: scale(0.4, 1.4) translateY(-2px); 
-                color: var(--accent);
-                text-shadow: 0 0 5px var(--accent);
-            } 
-            100% { transform: scale(1); color: white; }
-        }
-
-    </style>
-</head>
-<body id="top">
-
-    <!-- NAVIGATION -->
-    <nav class="navbar">
-        <div class="container nav-content">
-            <a href="#top" class="logo">Daryl<span>Milanes</span></a>
-            <div class="nav-links">
-                <a href="#about" class="nav-link" id="nav-about">About</a>
-                <a href="#experience" class="nav-link" id="nav-experience">Experience</a>
-                <a href="#skills" class="nav-link" id="nav-skills">Skills</a>
-                <a href="#certifications" class="nav-link" id="nav-certifications">Certifications</a>
-                <a href="#projects" class="nav-link" id="nav-projects">Projects</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- HERO -->
-    <section class="hero">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#EEE9DF"><title>Daryl John Milanes | Personal Portfolio</title><meta name="description" content="Explore Daryl John Milanes’ professional experience, workplace recognition and practical digital applications for work and everyday life."><meta property="og:title" content="Daryl John Milanes | Personal Portfolio"><meta property="og:description" content="Education, finance, automation and digital creations."><link rel="canonical" href="https://darylmilanes.com/"><link rel="icon" href="favicon.png"><style>
+:root{color-scheme:light;--bg:#EEE9DF;--ink:#17292D;--brand:#23525E;--accent:#FF5B1A;--surface:#faf8f4;--muted:#52676a;--line:#d6d0c6}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,sans-serif}body.dark{color-scheme:dark;--bg:#17292D;--ink:#EEE9DF;--brand:#b9d7d9;--surface:#20383e;--muted:#b5c5c6;--line:#39545a}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button,a,input{outline-offset:4px}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent)}header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.bar{max-width:1120px;margin:auto;padding:8px 20px;display:flex;align-items:center;gap:10px}.brand{font-size:29px;font-weight:850;letter-spacing:-2px;color:var(--brand);margin-right:auto}.dot{color:var(--accent)}.control{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:16px}.wrap,.container{width:min(1120px,100%);margin:auto;padding:0 20px}section{padding:32px 0}h1,h2,h3,h4,p{margin:0 0 10px}h1{font-size:clamp(3rem,8vw,6rem);line-height:.98;letter-spacing:-.065em;color:var(--brand)}h2{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.04em;color:var(--brand)}h3{font-size:1.08rem}.eyebrow,.section-tag{font-size:.75rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.hero{padding:64px 0 28px}.hero p{max-width:650px;font-size:1.12rem;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:16px;background:#23525E;color:white;font-weight:650}.btn.alt{background:var(--surface);color:var(--brand)}.grid,.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.tile,.cert-card,.panel,.timeline-item{background:var(--surface);border-radius:24px;padding:20px}.tile p,.muted,.cert-org,.job-meta{color:var(--muted)}.app{display:flex;gap:13px;align-items:center;min-height:88px}.app .copy{flex:1}.app p{font-size:.88rem;margin:0}.app h3{margin:0}.appicon{width:48px;height:48px;flex:none;display:grid;place-items:center;background:#23525E;color:#EEE9DF;border-radius:15px;font-size:24px}.appicon img{width:48px;height:48px;border-radius:15px;object-fit:contain}.app:hover{outline:1px solid var(--brand)}.status{font-size:.75rem;color:var(--muted)}.recognition{background:#23525E;color:#EEE9DF;border-radius:28px;padding:26px}.recognition h2{color:white}.recognition .eyebrow{color:#EEE9DF}.metrics{display:flex;gap:32px;flex-wrap:wrap;margin:20px 0}.metrics strong{display:block;font-size:2rem;color:white}.skillrow{display:grid;grid-template-columns:minmax(115px,1fr) 1.3fr 28px;gap:12px;align-items:center;font-size:.88rem;margin:10px 0}.track{height:7px;background:var(--line);border-radius:8px;overflow:hidden}.fill{height:100%;background:var(--brand);border-radius:8px}.small{font-size:.8rem;color:var(--muted)}.timeline{display:grid;gap:10px}.job-company{font-weight:650}.job-desc ul{padding-left:20px;margin:8px 0}.pill-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.pill{background:var(--surface);padding:7px 12px;border-radius:99px;font-size:.88rem}.cert-icon{display:none}details{margin:12px 0}summary{cursor:pointer;font-weight:650;padding:12px 0}input{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);font-size:16px}.filter{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filter button{min-height:44px;border:1px solid var(--line);border-radius:99px;background:var(--surface);padding:7px 13px}.filter button[aria-pressed=true]{background:#23525E;color:white}.undergroup{margin:16px 0}.undergroup h3{color:var(--brand)}[hidden]{display:none!important}dialog{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(340px,90vw);max-width:none;border:0;padding:24px;background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--ink);backdrop-filter:blur(20px);border-radius:24px 0 0 24px}dialog::backdrop{background:#17292d66;backdrop-filter:blur(7px)}dialog nav{display:grid;gap:4px}dialog nav a{padding:10px 12px;min-height:44px;border-radius:12px}dialog nav a:hover{background:var(--line)}.menuhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}footer{padding:36px 0;background:#23525E;color:#EEE9DF}footer h2{color:white}footer a{text-decoration:underline} .skip{position:absolute;left:10px;top:-100px}.skip:focus{top:5px;z-index:20;background:white;color:black;padding:12px}@media(min-width:760px){.hero{padding:90px 0 42px}.featured{grid-template-columns:repeat(3,1fr)}.recognition-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}} 
+</style></head><body id="top"><a class="skip" href="#main">Skip to content</a><header><div class="bar"><a class="brand" href="#top" aria-label="Home">dm<span class="dot">.</span></a><span class="small">v2.0</span><button class="control" id="theme" aria-label="Toggle color theme">◐</button><button class="control" id="menu" aria-label="Open navigation" aria-haspopup="dialog">☰</button></div></header><dialog id="drawer" aria-label="Navigation"><div class="menuhead"><strong>Explore</strong><button class="control" id="close" aria-label="Close navigation">×</button></div><nav><a href="#top">Home</a><a href="#about">About</a><a href="#projects">Applications</a><a href="#underway">Projects underway</a><a href="#recognition">Recognition & impact</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Credentials</a><a href="#contact">Contact</a></nav></dialog><main id="main" class="wrap"><section class="hero"><p class="eyebrow">Education · Finance · Technology</p><h1>Ideas into<br>impact<span class="dot">.</span></h1><h2>I'm Daryl John Milanes.</h2><p>A multidisciplinary professional focused on simplifying processes, empowering people and building practical digital solutions.</p><div class="actions"><a class="btn" href="#projects">Explore my apps ↗</a><a class="btn alt" href="#about">About me</a></div></section><div class="grid"><article class="tile"><h3>Education</h3><p>Learning and development</p></article><article class="tile"><h3>Finance</h3><p>Accounting and operations</p></article><article class="tile"><h3>Automation</h3><p>Process improvement</p></article><article class="tile"><h3>Technology</h3><p>Practical digital solutions</p></article></div><section id="projects"><p class="eyebrow">Digital creations</p><h2>Featured applications</h2><p class="muted">Practical tools for work and everyday life.</p><div class="grid featured"><a class="tile app" href="/jotly/"><span class="appicon" aria-hidden="true">✎</span><span class="copy"><h3>Jotly</h3><p>Notes and ideas</p></span><span aria-hidden="true">↗</span></a><a class="tile app" href="/finmate/"><span class="appicon" aria-hidden="true">₱</span><span class="copy"><h3>FinMate</h3><p>Personal financial planning</p></span><span aria-hidden="true">↗</span></a><a class="tile app" href="/cartculator/"><span class="appicon" aria-hidden="true">▤</span><span class="copy"><h3>Cartculator</h3><p>Shopping and price comparisons</p></span><span aria-hidden="true">↗</span></a><a class="tile app" href="/travelmate/"><span class="appicon" aria-hidden="true">✈</span><span class="copy"><h3>TravelMate</h3><p>Trips and itineraries</p></span><span aria-hidden="true">↗</span></a><a class="tile app" href="/rentmate/"><span class="appicon" aria-hidden="true">⌂</span><span class="copy"><h3>RentMate</h3><p>Rental management</p></span><span aria-hidden="true">↗</span></a><a class="tile app" href="/splitsync/"><span class="appicon" aria-hidden="true">⇄</span><span class="copy"><h3>SplitSync</h3><p>Shared expenses</p></span><span aria-hidden="true">↗</span></a><a class="tile app" href="/evalio/"><span class="appicon" aria-hidden="true">✓</span><span class="copy"><h3>Evalio</h3><p>Assessments and rubrics</p></span><span aria-hidden="true">↗</span></a><a class="tile app" href="/speakback/"><span class="appicon" aria-hidden="true">◉</span><span class="copy"><h3>SpeakBack</h3><p>Spoken response practice</p></span><span aria-hidden="true">↗</span></a><a class="tile app" href="/BMI-Check/"><span class="appicon" aria-hidden="true">♡</span><span class="copy"><h3>BMI Check</h3><p>BMI monitoring</p></span><span aria-hidden="true">↗</span></a></div></section><section id="about"><p class="eyebrow">About me</p><h2>Making work simpler. Making ideas useful.</h2><div class="panel"><p>Licensed professional educator and corporate trainer with over a decade of diverse experience in academic instruction, language proficiency training and workforce management. My work also spans finance operations, process automation and digital application development.</p><p>My interests bring together education, technology and continuous improvement, with an emphasis on practical solutions and knowledge sharing.</p></div></section><section id="recognition"><div class="recognition-grid"><div class="recognition"><p class="eyebrow">Recognition & impact</p><h2>Innovation through collaboration.</h2><p>Recognized for developing automated tracking systems, improving team monitoring and operational workflows, sharing technical knowledge and supporting colleagues across complex assessment tasks.</p><div class="metrics"><div><strong>13 of 17</strong>Soft skills identified</div><div><strong>16</strong>Collaboration mentions</div></div></div><div class="panel"><h3>Recognized strengths</h3><div class="skillrow"><span>Collaboration</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:100%"></span></span><span>16</span></div><div class="skillrow"><span>Dependability</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:62.5%"></span></span><span>10</span></div><div class="skillrow"><span>Coaching</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:50%"></span></span><span>8</span></div><div class="skillrow"><span>Work ethic</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:37.5%"></span></span><span>6</span></div><div class="skillrow"><span>Creative thinking</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:25%"></span></span><span>4</span></div><div class="skillrow"><span>Problem solving</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:18.75%"></span></span><span>3</span></div><div class="skillrow"><span>Positive attitude</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:18.75%"></span></span><span>3</span></div><div class="skillrow"><span>Growth mindset</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:12.5%"></span></span><span>2</span></div><div class="skillrow"><span>Leadership</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:12.5%"></span></span><span>2</span></div><div class="skillrow"><span>Inclusion</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:12.5%"></span></span><span>2</span></div><div class="skillrow"><span>Communication</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:6.25%"></span></span><span>1</span></div><div class="skillrow"><span>Relationship building</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:6.25%"></span></span><span>1</span></div><div class="skillrow"><span>Resilience</span><span class="track" aria-hidden="true"><span class="fill" style="display:block;width:6.25%"></span></span><span>1</span></div><p class="small">AI-generated analysis of workplace recognitions, December 6, 2026. Results may be incomplete and should not be used for performance reviews or employment decisions.</p></div></div></section><section id="underway"><p class="eyebrow">Development portfolio</p><h2>Projects underway</h2><p class="muted">Selected concepts and applications being revisited. Launch links are not available.</p><label for="search">Find a project</label><input id="search" type="search" placeholder="Search projects…"><div class="filter" id="filters"><button type="button" aria-pressed="true" data-filter="All">All</button><button type="button" aria-pressed="false" data-filter="Productivity">Productivity</button><button type="button" aria-pressed="false" data-filter="Finance &amp; business">Finance & business</button><button type="button" aria-pressed="false" data-filter="Lifestyle">Lifestyle</button><button type="button" aria-pressed="false" data-filter="Education">Education</button><button type="button" aria-pressed="false" data-filter="Professional development">Professional development</button><button type="button" aria-pressed="false" data-filter="Utilities">Utilities</button></div><div class="undergroup" data-group="Productivity"><h3>Productivity</h3><div class="grid"><article class="tile pending"><h3>EveryDate</h3><p>Calendar and reminders</p><span class="status">Underway</span></article><article class="tile pending"><h3>Micro Kanban</h3><p>Task management</p><span class="status">Underway</span></article><article class="tile pending"><h3>Daily Checklist</h3><p>Daily routines</p><span class="status">Underway</span></article><article class="tile pending"><h3>AirLink</h3><p>Scheduled activities</p><span class="status">Underway</span></article><article class="tile pending"><h3>Loggr</h3><p>Time tracking</p><span class="status">Underway</span></article></div></div><div class="undergroup" data-group="Finance &amp; business"><h3>Finance & business</h3><div class="grid"><article class="tile pending"><h3>Ledgerly</h3><p>POS and finance</p><span class="status">Underway</span></article><article class="tile pending"><h3>BidBase</h3><p>Bid calculations</p><span class="status">Underway</span></article><article class="tile pending"><h3>BlockSync</h3><p>Community accounting</p><span class="status">Underway</span></article><article class="tile pending"><h3>Scalar</h3><p>Performance intelligence</p><span class="status">Underway</span></article></div></div><div class="undergroup" data-group="Lifestyle"><h3>Lifestyle</h3><div class="grid"><article class="tile pending"><h3>Victual</h3><p>Food inventory and menus</p><span class="status">Underway</span></article><article class="tile pending"><h3>Bon Appétit</h3><p>Meal planning</p><span class="status">Underway</span></article><article class="tile pending"><h3>Aero Planner</h3><p>Calendar and action items</p><span class="status">Underway</span></article></div></div><div class="undergroup" data-group="Education"><h3>Education</h3><div class="grid"><article class="tile pending"><h3>GradeVault</h3><p>Grade management</p><span class="status">Underway</span></article><article class="tile pending"><h3>QuizGen</h3><p>Interactive quizzes</p><span class="status">Underway</span></article><article class="tile pending"><h3>StudyTracker</h3><p>Learning progress</p><span class="status">Underway</span></article><article class="tile pending"><h3>CampusFlow</h3><p>School data monitoring</p><span class="status">Underway</span></article><article class="tile pending"><h3>BentoBoard</h3><p>Classroom resources</p><span class="status">Underway</span></article></div></div><div class="undergroup" data-group="Professional development"><h3>Professional development</h3><div class="grid"><article class="tile pending"><h3>CareerMode</h3><p>Career preparation</p><span class="status">Underway</span></article><article class="tile pending"><h3>WritingLab</h3><p>Writing proficiency</p><span class="status">Underway</span></article><article class="tile pending"><h3>Resume Builder</h3><p>Professional resumes</p><span class="status">Underway</span></article></div></div><div class="undergroup" data-group="Utilities"><h3>Utilities</h3><div class="grid"><article class="tile pending"><h3>Decode</h3><p>QR and link utilities</p><span class="status">Underway</span></article><article class="tile pending"><h3>Raffle Roll</h3><p>Digital raffle draws</p><span class="status">Underway</span></article></div></div><p id="empty" hidden>No matching projects.</p></section><section id="experience">
         <div class="container">
-            <div class="hero-content reveal">
-                <h1>Daryl John<br>Milanes</h1>
-                <div class="dynamic-role">
-                    <span id="typewriter"></span><span style="animation: blink 1s infinite;">|</span>
-                </div>
-                <p>Bridging academic theory with practical corporate application through AI-assisted methodologies. Licensed Professional Teacher and PhD Candidate.</p>
-                <div class="hero-actions">
-                    <a href="#contact" class="btn btn-primary">
-                        <i class="ph ph-envelope-simple"></i> Contact Me
-                    </a>
-                    <a href="#projects" class="btn btn-outline">
-                        <i class="ph ph-squares-four"></i> View Projects
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ABOUT GRID -->
-    <section id="about">
-        <div class="container">
-            <div class="about-grid reveal">
-                <div class="about-text">
-                    <div class="section-header">
-                        <span class="section-tag">Overview</span>
-                        <h2 class="section-title">Professional Summary</h2>
-                    </div>
-                    <p style="color: var(--text-muted); font-size: 1.1rem;">
-                        A licensed professional educator and corporate trainer with over a decade of diverse experience in academic instruction, language proficiency training, and workforce management. Proven expertise in English language teaching, curriculum development, and leadership training. Currently leveraging AI tools to revolutionize educational consulting.
-                    </p>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-num">10+</div>
-                    <div class="stat-label">Years Experience</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-num">LPT</div>
-                    <div class="stat-label">Lic. 1244584</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-num">PhD</div>
-                    <div class="stat-label">Candidate</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WORK EXPERIENCE -->
-    <section id="experience" style="background: white;">
-        <div class="container">
-            <div class="section-header reveal">
+            <div class="section-header ">
                 <span class="section-tag">Career Path</span>
                 <h2 class="section-title">Work Experience</h2>
             </div>
-            <div class="timeline">
+            <details><summary>View career history</summary><div class="timeline">
                 <!-- Job 1 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">Assistant Education Consultant</h3>
                         <div class="job-meta">
-                            <span class="job-company">Mastereign, Inc.</span><span>•</span><span>Oct 2024 – Present</span>
+                            <span class="job-company">Mastereign, Inc.</span><span>•</span><span>From Oct 2024 (end date not confirmed)</span>
                         </div>
                     </div>
                     <div class="job-desc">
@@ -731,7 +24,7 @@
                     </div>
                 </div>
                 <!-- Job 2 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">Part-time ESL Teacher</h3>
                         <div class="job-meta">
@@ -741,7 +34,7 @@
                     <div class="job-desc">Delivered specialized English as a Second Language (ESL) instruction.</div>
                 </div>
                 <!-- Job 3 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">School Engagement Partner</h3>
                         <div class="job-meta">
@@ -751,7 +44,7 @@
                     <div class="job-desc">Facilitated school engagement initiatives and leadership programs based on FranklinCovey methodologies.</div>
                 </div>
                 <!-- Job 4 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">Faculty Member (College)</h3>
                         <div class="job-meta">
@@ -761,7 +54,7 @@
                     <div class="job-desc">Instructor for the College of Arts & Sciences and Education.</div>
                 </div>
                 <!-- Job 5 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">Workforce Assistant</h3>
                         <div class="job-meta">
@@ -771,7 +64,7 @@
                     <div class="job-desc">Supported workforce management operations for the Asticom Group.</div>
                 </div>
                 <!-- Job 6 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">Project-Based English Instructor</h3>
                         <div class="job-meta">
@@ -781,7 +74,7 @@
                     <div class="job-desc">Designed and conducted communication skills enhancement programs for Admin & Production Officers.</div>
                 </div>
                 <!-- Job 7 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">Program Consultant</h3>
                         <div class="job-meta">
@@ -791,7 +84,7 @@
                     <div class="job-desc">Served in the Scholastic Business Unit (Education Dept).</div>
                 </div>
                 <!-- Job 8 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">Faculty Member</h3>
                         <div class="job-meta">
@@ -806,7 +99,7 @@
                     </div>
                 </div>
                 <!-- Job 9 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">Junior Lecturer 3</h3>
                         <div class="job-meta">
@@ -816,7 +109,7 @@
                     <div class="job-desc">Prepared OBTL syllabi and conducted student tutorials.</div>
                 </div>
                 <!-- Job 10 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">Professor (Corporate Training)</h3>
                         <div class="job-meta">
@@ -832,7 +125,7 @@
                     </div>
                 </div>
                 <!-- Job 11 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">Faculty Member</h3>
                         <div class="job-meta">
@@ -842,7 +135,7 @@
                     <div class="job-desc">Earlier tenure as Faculty Member in Arts & Sciences.</div>
                 </div>
                 <!-- Job 12 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">English Language Instructor</h3>
                         <div class="job-meta">
@@ -852,7 +145,7 @@
                     <div class="job-desc">Awarded Gold Employee of the Year (2014).</div>
                 </div>
                 <!-- Job 13 -->
-                <div class="timeline-item reveal">
+                <div class="timeline-item ">
                     <div class="job-header">
                         <h3 class="job-title">Teacher</h3>
                         <div class="job-meta">
@@ -861,20 +154,15 @@
                     </div>
                     <div class="job-desc">Subject Teacher: Science, Values, Hekasi, MAPEH, Computer (Grades 4-6).</div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="skills-wrapper">
+            </div></details></div></section><section id="skills" class="skills-wrapper">
         <div class="container">
-            <div class="section-header reveal">
+            <div class="section-header ">
                 <span class="section-tag">Proficiency</span>
                 <h2 class="section-title">Technical Skills</h2>
             </div>
             
-            <div class="reveal">
-                <h4 style="margin-bottom: 15px; color: var(--text-muted);">Development & Tools</h4>
+            <div class="">
+                <h4>Development & Tools</h4>
                 <div class="pill-grid">
                     <span class="pill accent">AI-Assisted Web Dev</span>
                     <span class="pill">Visual Studio Code</span>
@@ -882,7 +170,7 @@
                     <span class="pill">Firebase Console</span>
                 </div>
 
-                <h4 style="margin-bottom: 15px; color: var(--text-muted);">Productivity & Design</h4>
+                <h4>Productivity & Design</h4>
                 <div class="pill-grid">
                     <span class="pill">Microsoft Office</span>
                     <span class="pill">Google Workspace</span>
@@ -895,110 +183,107 @@
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- CERTIFICATIONS -->
-    <section id="certifications">
+    </section><section id="certifications">
         <div class="container">
-            <div class="section-header reveal">
+            <div class="section-header ">
                 <span class="section-tag">Credentials</span>
                 <h2 class="section-title">Certifications & Training</h2>
             </div>
 
             <div class="cert-grid">
                 <!-- List of Certs -->
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-handshake cert-icon"></i>
                         <h4 class="cert-title">Leading at the Speed of Trust 4.0</h4>
                         <p class="cert-org">FranklinCovey (July 2024)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-users cert-icon"></i>
                         <h4 class="cert-title">7 Habits of Highly Effective People 4.0</h4>
                         <p class="cert-org">FranklinCovey (July 2024)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-chats cert-icon"></i>
                         <h4 class="cert-title">Navigating Difficult Conversations</h4>
                         <p class="cert-org">FranklinCovey (July 2024)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-globe cert-icon"></i>
                         <h4 class="cert-title">120-Hour TESOL/TEFL Certificate</h4>
                         <p class="cert-org">World TESOL Academy (May 2024)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-microsoft-word-logo cert-icon"></i>
                         <h4 class="cert-title">Microsoft Word for Work</h4>
                         <p class="cert-org">Microsoft & Jobstreet (Jan 2025)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-notebook cert-icon"></i>
                         <h4 class="cert-title">Essentials of Syllabus Design</h4>
                         <p class="cert-org">UPHSD (Aug 2023)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-lightning cert-icon"></i>
                         <h4 class="cert-title">Transformational Leadership</h4>
                         <p class="cert-org">The Greatness Hub (July 2023)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-diamond cert-icon"></i>
                         <h4 class="cert-title">Value Driven Leadership</h4>
                         <p class="cert-org">The Greatness Hub (July 2023)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-users-three cert-icon"></i>
                         <h4 class="cert-title">Participatory Way of Leadership</h4>
                         <p class="cert-org">The Greatness Hub (July 2023)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-chat-centered-text cert-icon"></i>
                         <h4 class="cert-title">Persuasive Communication</h4>
                         <p class="cert-org">The Greatness Hub (July 2023)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-desktop cert-icon"></i>
                         <h4 class="cert-title">Microsoft Digital Literacy</h4>
                         <p class="cert-org">TESDA (March 2023)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-tray cert-icon"></i>
                         <h4 class="cert-title">Receiving & Responding to Workplace Comm.</h4>
                         <p class="cert-org">TESDA (March 2023)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-shield-check cert-icon"></i>
                         <h4 class="cert-title">PNPKI & Cybersecurity Awareness</h4>
                         <p class="cert-org">DICT Region IV-A (April 2024)</p>
                     </div>
                 </div>
-                <div class="cert-card reveal">
+                <div class="cert-card ">
                     <div class="cert-content">
                         <i class="ph ph-flask cert-icon"></i>
                         <h4 class="cert-title">Chemical Risk Management Tools</h4>
@@ -1007,360 +292,6 @@
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- NEW PROJECTS SECTION -->
-    <section id="projects" style="background: var(--bg-body);">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">Portfolio</span>
-                <h2 class="section-title">All Projects</h2>
-            </div>
-
-            <!-- Controls (Search & Filter) -->
-            <div class="projects-controls reveal">
-                <div class="search-container">
-                    <i class="ph ph-magnifying-glass search-icon"></i>
-                    <input type="text" id="projectSearch" class="search-input" placeholder="Find an app...">
-                </div>
-                <div class="category-filters" id="categoryContainer">
-                    <!-- Injected by JS -->
-                </div>
-            </div>
-
-            <!-- Grid -->
-            <!-- REMOVED 'reveal' class from container to fix mobile visibility issues -->
-            <div id="projectsGrid" class="projects-grid">
-                <!-- Injected by JS -->
-            </div>
-
-            <!-- Empty State -->
-            <div id="emptyState" class="hidden" style="text-align: center; padding: 60px 0; display: none;">
-                <i class="ph ph-magnifying-glass" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 15px;"></i>
-                <h3 style="color: var(--text-muted);">No projects found</h3>
-                <p style="font-size: 0.9rem; color: #94a3b8;">Try adjusting your search or filter.</p>
-                <button onclick="resetFilters()" style="background:none; border:none; color: var(--accent); cursor: pointer; margin-top: 10px; font-weight: 600;">Clear Filters</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer id="contact">
-        <div class="container">
-            <h2>LET'S WORK TOGETHER</h2>
-            
-            <div class="contact-grid">
-                <div class="contact-box">
-                    <i class="ph ph-envelope-simple"></i>
-                    <p><a href="mailto:hello@darylmilanes.com">hello@darylmilanes.com</a></p>
-                    <span>Email Me</span>
-                </div>
-                <div class="contact-box">
-                    <i class="ph ph-phone"></i>
-                    <p><a href="tel:+639692371267">+63-9692371267</a></p>
-                    <span>Call Me</span>
-                </div>
-                <div class="contact-box">
-                    <i class="ph ph-map-pin"></i>
-                    <p>Calamba City, Laguna</p>
-                    <span>Location</span>
-                </div>
-            </div>
-
-            <p style="opacity: 0.6; font-size: 0.9rem;">&copy; 2026 Daryl John Gumabon Milanes. All rights reserved.</p>
-        </div>
-    </footer>
-    
-    <!-- BACK TO TOP BUTTON -->
-    <button id="backToTop" aria-label="Back to Top">
-        <i class="ph ph-arrow-up"></i>
-    </button>
-
-    <!-- Age Verification Modal -->
-    <dialog id="ageModal">
-        <div class="modal-header">
-            <div class="modal-icon"><i class="ph ph-warning-circle"></i></div>
-            <h3 class="modal-title">Restricted Content</h3>
-        </div>
-        <div class="modal-body">
-            <p>This section contains content intended for mature audiences (Rated 18+). By proceeding, you confirm that you are at least 18 years of age.</p>
-            <div class="modal-actions">
-                <button id="confirmAgeBtn" class="btn-confirm">I am 18 or older</button>
-                <button onclick="document.getElementById('ageModal').close()" class="btn-cancel">Go Back</button>
-            </div>
-        </div>
-    </dialog>
-
-    <script>
-        // --- 1. MOVED OBSERVER LOGIC TO TOP (Critical Fix) ---
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("active");
-                }
-            });
-        }, observerOptions);
-
-        // --- DATA & LOGIC FOR PROJECTS ---
-        const projects = [
-            { title: "TrainX", desc: "Centralized request management dashboard.", url: "https://darylmilanes.com/trainx", cat: "productivity", icon: "📝", tags: "dashboard workflow ops", badge: "Ongoing"},
-            { title: "Loggr", desc: "Streamline daily work logs.", url: "https://darylmilanes.com/loggr", cat: "productivity", icon: "🕒", tags: "logging productivity logs", badge: "Ongoing"},
-            
-            // PRODUCTIVITY
-            { title: "AirLink", desc: "Cross-platform calendar app.", url: "https://darylmilanes.com/airlink", cat: "productivity", icon: "🗓️", tags: "calendar time" },
-            { title: "EveryDate", desc: "Calendar and reminders app in one.", url: "https://darylmilanes.com/EveryDate/", cat: "productivity", icon: "📅", tags: "tasks reminders" },
-            { title: "Daily Checklist", desc: "Simple daily task management.", url: "https://darylmilanes.com/daily-checklist/", cat: "productivity", icon: "✅", tags: "todo tasks" },
-            { title: "Checklist", desc: "Data management and CRM for work.", url: "https://darylmilanes.com/checklist/", cat: "productivity", icon: "📋", tags: "crm data" },
-            { title: "VersaPad", desc: "Cross-platform notepad, reminders & coding.", url: "https://darylmilanes.com/versapad/", cat: "productivity", icon: "📝", tags: "code notes" },
-            { title: "Decode", desc: "QR code generator & URL shortener.", url: "https://darylmilanes.com/decode/", cat: "productivity", icon: "🔗", tags: "qr tinyurl" },
-            { title: "Best Deal Calculator", desc: "Compare products to find the best value.", url: "https://darylmilanes.com/best-deal-calculator/", cat: "productivity", icon: "🏷️", tags: "shopping calc" },
-            { title: "Proposal Calculator", desc: "Price proposal breakdowns.", url: "https://darylmilanes.com/price-proposal-calculator/", cat: "productivity", icon: "💼", tags: "quote finance" },
-            { title: "Project Cost Estimator", desc: "Configurable cost estimator.", url: "https://darylmilanes.com/programme-cost-estimator/", cat: "productivity", icon: "📊", tags: "budget plan" },
-            { title: "Quix", desc: "Clean and simple note taking app.", url: "https://darylmilanes.com/quix/", cat: "productivity", icon: "✏️", tags: "notes writing", badge: "Ongoing" },
-
-            // EDUCATION
-            { title: "GradeVault", desc: "Grading system for schools.", url: "https://darylmilanes.com/GradeVault/", cat: "education", icon: "🎓", tags: "grades teacher" },
-            { title: "CampusFlow", desc: "School data monitoring.", url: "https://darylmilanes.com/campusflow/", cat: "education", icon: "🏫", tags: "admin data" },
-            { title: "Lesson Dashboard", desc: "Access lessons for different classes.", url: "https://darylmilanes.com/lesson_dashboard/", cat: "education", icon: "📚", tags: "content lms" },
-            { title: "BentoBoard", desc: "Dashboard for multi-access class resources.", url: "https://darylmilanes.com/bentoboard/", cat: "education", icon: "🍱", tags: "dashboard" },
-            { title: "Seat Plan", desc: "Digital seat plan & attendance recorder.", url: "https://darylmilanes.com/seatplan-attendance/", cat: "education", icon: "🪑", tags: "attendance class" },
-            { title: "StudyTracker", desc: "Study progress tracker for students.", url: "https://darylmilanes.com/studytracker/", cat: "education", icon: "📈", tags: "student stats" },
-            { title: "QuizGen", desc: "Generate and answer quizzes.", url: "https://darylmilanes.com/quizgen/", cat: "education", icon: "❓", tags: "quiz test" },
-            { title: "WritingLab", desc: "AI writing proficiency assistant.", url: "https://darylmilanes.com/writinglab/", cat: "education", icon: "✍️", tags: "ai writing gemini" },
-            { title: "CareerMode", desc: "Interview prep for students.", url: "https://darylmilanes.com/careermode/", cat: "education", icon: "👔", tags: "jobs interview ai" },
-            { title: "Resume Builder", desc: "Create professional resumes.", url: "https://darylmilanes.com/resume-builder/", cat: "education", icon: "📄", tags: "cv jobs" },
-            { title: "BidBase", desc: "Bid calculation for MOE school ITQs.", url: "https://darylmilanes.com/bidbase/", cat: "education", icon: "💰", tags: "finance moe" },
-            { title: "Outline Generator", desc: "Programme outline writer for MOE.", url: "https://darylmilanes.com/moe-outlinegenerator/", cat: "education", icon: "🖊️", tags: "docs moe" },
-            { title: "Let's Vault In!", desc: "Interactive class game.", url: "https://darylmilanes.com/game-letsvaultin/", cat: "education", icon: "🎮", tags: "game fun" },
-
-            // LIFESTYLE
-            { title: "FairShare", desc: "Budget splitter for groups travelling.", url: "https://darylmilanes.com/fairshare/", cat: "lifestyle", icon: "✈️", tags: "travel money" },
-            { title: "SplitSync", desc: "Budget and expenses sharing in a household.", url: "https://darylmilanes.com/splitsync/", cat: "lifestyle", icon: "🏠", tags: "home money" },
-            { title: "BlockSync", desc: "HOA accounting and transparency tool.", url: "https://darylmilanes.com/blocksync/", cat: "lifestyle", icon: "🏘️", tags: "community" },
-            { title: "Grocery List", desc: "Shopping list management.", url: "https://darylmilanes.com/grocery/", cat: "lifestyle", icon: "🛒", tags: "food shop" },
-            { title: "Victual", desc: "Food and menu inventory planner.", url: "https://darylmilanes.com/victual/", cat: "lifestyle", icon: "🥘", tags: "cooking food" },
-            { title: "Menu List", desc: "Digital menu browser.", url: "https://darylmilanes.com/menu-list/", cat: "lifestyle", icon: "🍽️", tags: "restaurant", badge: "Beta" },
-            { title: "Raffle Roll", desc: "Digital raffle game.", url: "https://darylmilanes.com/raffle-roll/", cat: "lifestyle", icon: "🎰", tags: "game random" },
-            { title: "Ticketing System", desc: "Event ticketing.", url: "https://darylmilanes.com/ticketing-system/", cat: "lifestyle", icon: "🎟️", tags: "events", badge: "WIP" },
-
-            // INSIGHTS
-            { title: "Guide", desc: "Spiritual guide.", url: "https://guide.darylmilanes.com/", cat: "insights", icon: "🕊️", tags: "spirit" },
-            { title: "Discover", desc: "Spiritual exploration.", url: "https://discover.darylmilanes.com/", cat: "insights", icon: "🧭", tags: "spirit" },
-            { title: "Overview", desc: "Spiritual overview.", url: "https://overview.darylmilanes.com/", cat: "insights", icon: "🔭", tags: "spirit" },
-            { title: "Pick-a-verse", desc: "Random verse and reflection.", url: "https://darylmilanes.com/pick-a-verse/", cat: "insights", icon: "📖", tags: "bible" },
-            { title: "Scribe", desc: "Stories interpreted using the Bible.", url: "https://darylmilanes.com/scribe/", cat: "insights", icon: "📜", tags: "stories" },
-            { title: "Beyond Aware", desc: "Digital awareness guide.", url: "https://darylmilanes.com/beyond-aware/", cat: "insights", icon: "💡", tags: "guide" },
-            { title: "Ang Batang Pinoy", desc: "Digital guide for Filipino kids.", url: "https://darylmilanes.com/ang-batang-pinoy/", cat: "insights", icon: "🇵🇭", tags: "kids culture" },
-            { title: "HIV Awareness", desc: "Digital guide for HIV info.", url: "https://darylmilanes.com/HIVawareness/", cat: "insights", icon: "🎗️", tags: "health" },
-            { title: "Sustainability", desc: "Digital guide for eco-living.", url: "https://darylmilanes.com/sustainability/", cat: "insights", icon: "🌱", tags: "eco" }
-        ];
-
-        const categories = [
-            { id: 'all', label: 'All Projects', icon: 'ph-squares-four' },
-            { id: 'productivity', label: 'Productivity', icon: 'ph-lightning' },
-            { id: 'education', label: 'Education', icon: 'ph-graduation-cap' },
-            { id: 'lifestyle', label: 'Lifestyle', icon: 'ph-coffee' },
-            { id: 'insights', label: 'Insights', icon: 'ph-lightbulb' },
-        ];
-
-        let currentFilter = 'all';
-        let searchQuery = '';
-        let targetRestrictedUrl = '';
-
-        // --- RENDER FUNCTIONS ---
-        function renderCategories() {
-            const container = document.getElementById('categoryContainer');
-            container.innerHTML = categories.map(cat => `
-                <button onclick="setFilter('${cat.id}')" class="cat-btn ${currentFilter === cat.id ? 'active' : ''}">
-                    <i class="ph ${cat.icon}"></i> ${cat.label}
-                </button>
-            `).join('');
-        }
-
-        function renderProjects() {
-            const grid = document.getElementById('projectsGrid');
-            const emptyState = document.getElementById('emptyState');
-            
-            const filtered = projects.filter(item => {
-                const matchesCat = currentFilter === 'all' || item.cat === currentFilter;
-                const matchesSearch = item.title.toLowerCase().includes(searchQuery) || 
-                                      item.desc.toLowerCase().includes(searchQuery) ||
-                                      item.tags.includes(searchQuery);
-                return matchesCat && matchesSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.style.display = 'block';
-            } else {
-                emptyState.style.display = 'none';
-                grid.innerHTML = filtered.map((item) => {
-                    let badgeHTML = '';
-                    if(item.badge === "WIP" || item.badge === "Ongoing") badgeHTML = `<span class="badge badge-ongoing">${item.badge}</span>`;
-                    if(item.badge === "Beta") badgeHTML = `<span class="badge badge-beta">${item.badge}</span>`;
-                    
-                    let restrictedHTML = item.restricted ? `<span class="badge badge-18"><i class="ph ph-lock-key"></i> 18+</span>` : '';
-
-                    // ADDED 'reveal' class to individual cards for better mobile animation
-                    return `
-                    <a href="${item.url}" target="_blank" onclick="return handleProjectClick(event, '${item.url}', ${item.restricted || false})" class="project-card reveal">
-                        <div class="project-header">
-                            <div class="project-icon-box">${item.icon}</div>
-                            <div class="project-badges">${badgeHTML}${restrictedHTML}</div>
-                        </div>
-                        <h3 class="project-title">${item.title}</h3>
-                        <p class="project-desc">${item.desc}</p>
-                        <div class="project-tags">
-                            ${item.tags.split(' ').slice(0, 3).map(tag => `<span class="tag">#${tag}</span>`).join('')}
-                        </div>
-                    </a>
-                    `;
-                }).join('');
-                
-                // CRITICAL: Re-attach observer to new card elements
-                const newCards = grid.querySelectorAll('.reveal');
-                newCards.forEach(el => observer.observe(el));
-            }
-        }
-
-        function setFilter(cat) {
-            currentFilter = cat;
-            renderCategories();
-            renderProjects();
-        }
-
-        function resetFilters() {
-            currentFilter = 'all';
-            searchQuery = '';
-            document.getElementById('projectSearch').value = '';
-            renderCategories();
-            renderProjects();
-        }
-
-        function handleProjectClick(e, url, isRestricted) {
-            if (!isRestricted) return true;
-            e.preventDefault();
-            if (localStorage.getItem('isAdult') === 'true') {
-                window.open(url, '_blank');
-                return false;
-            }
-            targetRestrictedUrl = url;
-            document.getElementById('ageModal').showModal();
-            return false;
-        }
-
-
-        // --- MAIN INIT ---
-        window.addEventListener('load', function() {
-            if (window.location.hash) {
-                history.replaceState(null, null, window.location.pathname);
-            }
-            window.scrollTo(0, 0);
-            setTimeout(function() { window.scrollTo(0, 0); }, 10);
-            
-            // Projects Init
-            renderCategories();
-            renderProjects();
-            
-            // Initialize existing reveal elements (sections, headers, etc)
-            document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-            // Project Search Listener
-            document.getElementById('projectSearch').addEventListener('input', (e) => {
-                searchQuery = e.target.value.toLowerCase();
-                renderProjects();
-            });
-
-            // Age Gate Listener
-            document.getElementById('confirmAgeBtn').addEventListener('click', () => {
-                localStorage.setItem('isAdult', 'true');
-                document.getElementById('ageModal').close();
-                if(targetRestrictedUrl) window.open(targetRestrictedUrl, '_blank');
-            });
-
-            // Back to Top Logic
-            const backToTopBtn = document.getElementById('backToTop');
-            window.addEventListener('scroll', () => {
-                // Show button after scrolling down 500px (past hero usually)
-                if (window.scrollY > 500) {
-                    backToTopBtn.classList.add('visible');
-                } else {
-                    backToTopBtn.classList.remove('visible');
-                    // Reset animation if user scrolls back up manually
-                    backToTopBtn.classList.remove('gyro-spin');
-                }
-            });
-
-            backToTopBtn.addEventListener('click', () => {
-                // 1. Add Animation Class (Option 3: Gyro Spin)
-                backToTopBtn.classList.add('gyro-spin');
-
-                // 2. Perform Smooth Scroll
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-
-                // 3. Remove class after animation finishes (600ms matches CSS)
-                setTimeout(() => {
-                    backToTopBtn.classList.remove('gyro-spin');
-                }, 600);
-            });
-        });
-
-        // 2. Typewriter Effect
-        const roles = ["Professional Teacher", "Corporate Trainer", "Educational Consultant"];
-        let roleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typeSpeed = 100;
-        const deleteSpeed = 50;
-        const pauseTime = 2000;
-        const typeTarget = document.getElementById("typewriter");
-
-        function type() {
-            const currentRole = roles[roleIndex];
-            if (isDeleting) {
-                typeTarget.textContent = currentRole.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typeTarget.textContent = currentRole.substring(0, charIndex + 1);
-                charIndex++;
-            }
-            let nextSpeed = isDeleting ? deleteSpeed : typeSpeed;
-            if (!isDeleting && charIndex === currentRole.length) {
-                nextSpeed = pauseTime;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-            }
-            setTimeout(type, nextSpeed);
-        }
-        document.addEventListener('DOMContentLoaded', type);
-
-        // 3. Scroll Reveal Logic (Observer is now defined at top)
-        // (Removed duplicate observer setup here to prevent errors)
-
-        // 4. Nav Active State Logic (ScrollSpy)
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.nav-link');
-        const scrollSpy = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    navLinks.forEach(link => link.classList.remove('active'));
-                    const id = entry.target.getAttribute('id');
-                    const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
-                    if (activeLink) activeLink.classList.add('active');
-                }
-            });
-        }, { threshold: 0.2 }); 
-        sections.forEach(section => scrollSpy.observe(section));
-    </script>
-
-</body>
-</html>
+    </section></main><footer id="contact"><div class="wrap"><h2>Let's connect.</h2><p><a href="mailto:hello@darylmilanes.com">hello@darylmilanes.com</a></p><p>© <span id="year">2026</span> Daryl John Milanes · v2.0</p></div></footer><script>
+const drawer=document.getElementById('drawer'),menu=document.getElementById('menu');menu.onclick=()=>drawer.showModal();document.getElementById('close').onclick=()=>drawer.close();drawer.addEventListener('click',e=>{if(e.target===drawer){const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close()}});drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>drawer.close());drawer.addEventListener('close',()=>menu.focus());const theme=document.getElementById('theme');let dark=matchMedia('(prefers-color-scheme: dark)').matches;try{const saved=localStorage.getItem('portfolio-theme');if(saved)dark=saved==='dark'}catch{}function apply(){document.body.classList.toggle('dark',dark);theme.setAttribute('aria-pressed',String(dark))}apply();theme.onclick=()=>{dark=!dark;apply();try{localStorage.setItem('portfolio-theme',dark?'dark':'light')}catch{}};let category='All';const search=document.getElementById('search');function filter(){let count=0;document.querySelectorAll('.undergroup').forEach(g=>{let n=0;g.querySelectorAll('.pending').forEach(p=>{p.hidden=!(category==='All'||category===g.dataset.group)||!p.textContent.toLowerCase().includes(search.value.trim().toLowerCase());if(!p.hidden)n++});g.hidden=!n;count+=n});document.getElementById('empty').hidden=!!count}document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{category=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter()});search.oninput=filter;document.getElementById('year').textContent=new Date().getFullYear();
+</script></body></html>
