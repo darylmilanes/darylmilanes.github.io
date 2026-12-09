@@ -6,3 +6,6 @@ dialog#drawer{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:1
 
 /* v2.8: prevent sticky header from obscuring focused destinations. */
 html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}#main:focus{outline:none}.app:focus-visible{outline:3px solid var(--brand);outline-offset:3px}#drawer nav a[aria-current=location] svg{stroke:var(--accent)}@media(forced-colors:active){#drawer nav a[aria-current=location]{outline:2px solid Highlight}.track{border:1px solid CanvasText}.fill{background:Highlight}}
+
+/* v2.9: preserve fallback symbols beneath successfully loaded icons. */
+.appicon:has(img) .fallback{visibility:hidden}.appicon:not(:has(img)) .fallback{visibility:visible}section[tabindex='-1']:focus:not(:focus-visible),footer[tabindex='-1']:focus:not(:focus-visible){outline:none}
