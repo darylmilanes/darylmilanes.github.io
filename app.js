@@ -89,3 +89,39 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',e=>{if(ma
   },{threshold:0.08});
   observer.observe(panel);
 })();
+
+(() => {
+  const output=document.getElementById('typed-strength');
+  if(!output) return;
+  const words=document.querySelector('.strength-list').textContent.split(', ');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let index=0, length=0, deleting=false, timer;
+  function type(){
+    const word=words[index];
+    length+=deleting?-1:1;
+    output.textContent=word.slice(0,length);
+    let delay=deleting?52:95;
+    if(length===word.length){
+      deleting=true;
+      delay=1550;
+    }else if(length===0){
+      deleting=false;
+      index=(index+1)%words.length;
+      delay=280;
+    }
+    timer=setTimeout(type,delay);
+  }
+  function sync(){
+    clearTimeout(timer);
+    if(reduced.matches){
+      output.textContent=words.slice(0,2).join(' · ');
+      index=length=0;
+      deleting=false;
+    }else if(!document.hidden){
+      type();
+    }
+  }
+  reduced.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  sync();
+})();
