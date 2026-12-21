@@ -71,57 +71,21 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',e=>{if(ma
 
 (() => {
   const panel=document.querySelector('#recognition .panel');
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  if(!panel || motion.matches || !window.IntersectionObserver || !panel.animate) return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!panel || reduced.matches || !window.IntersectionObserver || !panel.animate) return;
+
   const observer=new IntersectionObserver(entries=>{
     if(!entries.some(entry=>entry.isIntersecting)) return;
     observer.disconnect();
-    if(motion.matches) return;
-
-    const rows=Array.from(panel.querySelectorAll('.skillrow'));
-    const end=(rows.length-1)*65+900;
-    const fade=(el,offset,duration,delay=0)=>el.animate(
-      [{opacity:0,transform:offset},{opacity:1,transform:'none'}],
-      {duration,delay,easing:'ease-out',fill:'backwards'}
+    if(reduced.matches) return;
+    const reveal=(element,delay)=>element.animate(
+      [{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],
+      {duration:350,delay,easing:'ease-out',fill:'backwards'}
     );
-    fade(panel,'translateY(10px)',400);
-    fade(panel.querySelector('.small'),'translateY(4px)',400,end-400);
-    const counters=rows.map((row,i)=>{
-      const delay=i*65;
-      row.style.setProperty('--delay',delay+'ms');
-      fade(row.firstElementChild,'translateX(-8px)',350,delay);
-      const fill=row.querySelector('.fill');
-      fill.animate([{transform:'scaleX(0)',transformOrigin:'left center'},
-                    {transform:'scaleX(1)',transformOrigin:'left center'}],
-                   {delay,duration:900,easing:'cubic-bezier(0.33,1,0.67,1)',fill:'backwards'});
-      const el=row.lastElementChild;
-      const value=Number(el.textContent);
-      const visual=document.createElement('span');
-      visual.setAttribute('aria-hidden','true');
-      visual.textContent='0';
-      el.style.position='absolute';
-      el.style.clipPath='inset(50%)';
-      el.after(visual);
-      return {el,visual,value,delay};
+    panel.querySelectorAll('.competency').forEach((group,index)=>{
+      reveal(group,index*220);
+      group.querySelectorAll('li').forEach((item,i)=>reveal(item,index*220+90+i*65));
     });
-    panel.classList.add('revealing');
-    const start=performance.now();
-    function tick(now){
-      const elapsed=now-start;
-      if(elapsed>=end || motion.matches){
-        panel.classList.remove('revealing');
-        counters.forEach(({el,visual})=>{visual.remove();el.style.removeProperty('position');el.style.removeProperty('clip-path')});
-        rows.forEach(row=>row.style.removeProperty('--delay'));
-        return;
-      }
-      counters.forEach(({visual,value,delay})=>{
-        const t=Math.min(1,Math.max(0,(elapsed-delay)/900));
-        visual.style.opacity=String(Math.min(1,t*6));
-        visual.textContent=String(t===1?value:Math.round(value*(1-(1-t)**2)));
-      });
-      requestAnimationFrame(tick);
-    }
-    tick(start);
   },{threshold:0.08});
   observer.observe(panel);
 })();
